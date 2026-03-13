@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>إلى هاجر ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: black;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 12px;
+            margin: 0;
+            direction: rtl;
+        }
+
+        /* الشاشات المخفية */
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        /* شاشة دخول (كلمة السر) */
+        .login-container {
+            background: black;
+            border-radius: 32px;
+            padding: 24px 16px;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            border: 1px solid #222;
+        }
+
+        .password-box {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 20px;
+            text-align: center;
+            box-shadow: 0 0 20px #fff3, 0 0 60px #ff66c0;
+        }
+
+        .password-box label {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: black;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            word-break: keep-all;
+        }
+
+        .password-box input {
+            width: 100%;
+            padding: 16px 20px;
+            font-size: 1.4rem;
+            border: none;
+            border-radius: 60px;
+            background: #111;
+            color: white;
+            text-align: center;
+            outline: 2px solid #ff4da6;
+            caret-color: #ff4da6;
+            margin-bottom: 16px;
+            font-family: inherit;
+        }
+
+        .password-box button {
+            background: #ff4da6;
+            border: none;
+            color: black;
+            font-weight: bold;
+            font-size: 1.5rem;
+            padding: 14px 32px;
+            border-radius: 50px;
+            box-shadow: 0 0 20px #ff4da6, 0 0 40px #ff80b5;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .password-box button:active {
+            transform: scale(0.96);
+            background: #ff80b5;
+        }
+
+        /* شاشة العدادات */
+        .counters-screen {
+            padding: 8px 0 20px;
+        }
+
+        .title-neon {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            color: #fff;
+            text-shadow: 0 0 5px cyan, 0 0 15px blue;
+        }
+
+        .counters-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .counter-card {
+            background: #0a0a0a;
+            border-radius: 24px;
+            padding: 18px 8px;
+            flex: 1 1 100px;
+            min-width: 70px;
+            text-align: center;
+            box-shadow: 0 0 10px #0ff, 0 0 30px #0ff, inset 0 0 8px #0ff;
+            border: 1px solid cyan;
+            transition: 0.2s;
+            color: cyan;
+        }
+
+        .counter-card:active {
+            transform: scale(0.95);
+            box-shadow: 0 0 30px magenta, 0 0 60px magenta;
+            border-color: magenta;
+            color: magenta;
+        }
+
+        .counter-label {
+            font-size: 1rem;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+
+        .counter-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            font-family: monospace;
+            letter-spacing: 3px;
+        }
+
+        /* بوكس الهدايا */
+        .gift-section {
+            background: #111;
+            border-radius: 48px 48px 24px 24px;
+            padding: 25px 16px 20px;
+            margin: 20px 0;
+            border: 1px solid #ffb347;
+            box-shadow: 0 0 20px orange;
+        }
+
+        .heart-trigger-area {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .heart-btn {
+            font-size: 4.5rem;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+            transition: 0.2s;
+            filter: drop-shadow(0 0 15px red);
+        }
+
+        .heart-btn:active {
+            transform: scale(1.2);
+        }
+
+        .click-count {
+            font-size: 1.2rem;
+            color: #ffaaaa;
+        }
+
+        .hidden-gift {
+            opacity: 0.3;
+            pointer-events: none;
+            transition: 1s;
+            background: #222;
+            border-radius: 40px;
+            padding: 20px 12px;
+            margin-top: 15px;
+            border: 2px dashed gray;
+            text-align: center;
+        }
+
+        .hidden-gift.revealed {
+            opacity: 1;
+            pointer-events: auto;
+            background: #2a1f1f;
+            border: 3px solid gold;
+            box-shadow: 0 0 60px gold;
+        }
+
+        .gift-box {
+            background: #c59b6c;
+            border-radius: 32px;
+            padding: 18px;
+            color: black;
+            font-weight: bold;
+            box-shadow: 0 0 20px peru;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .gift-box:active {
+            transform: scale(0.96);
+            background: #e6b17e;
+        }
+
+        .gift-box span {
+            font-size: 2rem;
+            display: block;
+        }
+
+        .floating-message {
+            background: #fff0e7;
+            color: #220011;
+            padding: 22px 16px;
+            border-radius: 40px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            text-align: right;
+            box-shadow: 0 0 40px hotpink;
+            border: 2px solid red;
+            position: relative;
+            animation: float 3s infinite alternate;
+            white-space: pre-line;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-10px); }
+        }
+
+        .hide-message-btn {
+            background: #333;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 40px;
+            margin: 10px 0;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 1px solid gray;
+        }
+
+        .nav-link {
+            text-align: center;
+            background: #1a0033;
+            padding: 16px;
+            border-radius: 60px;
+            margin: 25px 0 10px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #ffccff;
+            box-shadow: 0 0 15px violet;
+            cursor: pointer;
+            border: 1px solid magenta;
+        }
+
+        .nav-link:active {
+            background: purple;
+        }
+
+        /* الصفحة التانية */
+        .second-page {
+            padding-bottom: 30px;
+        }
+
+        .video-container {
+            margin: 20px 0;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 0 40px #ff69b4;
+            background: black;
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 240px;
+            border: none;
+        }
+
+        .simple-game {
+            background: #1e1e2f;
+            border-radius: 48px;
+            padding: 20px;
+            margin: 25px 0;
+            box-shadow: 0 0 30px slateblue;
+            text-align: center;
+        }
+
+        .game-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .game-btn {
+            background: #2b2b4f;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            width: 70px;
+            height: 70px;
+            border-radius: 30px;
+            box-shadow: 0 0 15px blueviolet;
+            cursor: pointer;
+        }
+
+        .game-btn:active {
+            background: magenta;
+            transform: scale(0.8);
+        }
+
+        .game-message {
+            font-size: 1.4rem;
+            color: cyan;
+        }
+
+        footer {
+            color: #666;
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة قفل بكلمة السر -->
+    <div id="loginScreen" class="screen active">
+        <div class="login-container">
+            <div class="password-box">
+                <label>اكتبي الباسوورد يعيوني</label>
+                <input type="password" id="passwordInput" placeholder="•••••" autofocus>
+                <button id="loginBtn">فتح القفل</button>
+                <div style="color:#333; margin-top: 15px;">(كلمة السر: هاجر)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة الرئيسية (عداد + هدايا) -->
+    <div id="mainScreen" class="screen counters-screen">
+        <h1 class="title-neon">❤️ منذ 20/9/2019 ❤️</h1>
+        <div class="counters-grid" id="counterGrid">
+            <div class="counter-card" id="yearsCard"><div class="counter-label">سنين</div><div class="counter-value" id="years">0</div></div>
+            <div class="counter-card" id="monthsCard"><div class="counter-label">شهور</div><div class="counter-value" id="months">0</div></div>
+            <div class="counter-card" id="weeksCard"><div class="counter-label">أسابيع</div><div class="counter-value" id="weeks">0</div></div>
+            <div class="counter-card" id="daysCard"><div class="counter-label">أيام</div><div class="counter-value" id="days">0</div></div>
+        </div>
+
+        <!-- بوكس هدايا + قلب -->
+        <div class="gift-section" id="giftSection">
+            <div class="heart-trigger-area">
+                <span class="heart-btn" id="heartClick">❤️</span>
+                <div class="click-count" id="clickCounter">0 / 5 ضغطات على القلب</div>
+            </div>
+
+            <!-- البوكس المخفي في البداية -->
+            <div id="giftBoxContainer" class="hidden-gift">
+                <div class="gift-box" id="openGiftBox">
+                    <span>🎁</span>
+                    <div>بوكس هدايا كبير وتفاعلي</div>
+                    <small>دوسي هنا</small>
+                </div>
+            </div>
+
+            <!-- الرسالة الطايرة (تظهر بعد فتح البوكس) -->
+            <div id="floatingMessageContainer" style="display: none;">
+                <div class="floating-message" id="loveMessage">
+                    بكتبلك الكلام ده وأنا جوايا مشاعر كتير محتاج أقولهالك، يمكن مكنتش عارف أعبر عنها الفترة اللي فاتت بسبب اللخبطة والضغط اللي كنت فيه.
+                    أنا عارف إني مكنتش "أنا" في الأيام اللي عدت، الضغط كان كبير ومحاصرني من كل جهة، وده خلاني مش مركز، وربما قصرت في حقك أو غبت عنك وأنا معاكي.. أنا بجد بعتذرلك من كل قلبي. الاعتذار ده مش بس عشان التقصير، لكن لأنه عزّ عليا إن أغلى إنسانة عندي تحس ولو لحظة إنها مش الأولوية، أو إن فيه حاجة تانية شاغلة بالي عنها.
+                    عاوزك تتأكدي وتعرفي كويس جداً، إنك إنتي الوحيدة اللي في قلبي، وإني مش شايف ولا عاوز غيرك في الدنيا دي كلها. إنتي الأمان اللي بهرب ليه من تعب اليوم، والضحكة اللي بتطمن قلبي لما الدنيا تضيق بيا. مهما كنت مضغوط أو مشتت، مكانك جوه روحي ثابت مبيتهزش، وحبي ليكي هو الحاجة الوحيدة الحقيقية والصادقة في حياتي.
+                    سامحيني لو كنت بعيد بفكري، وافتكري دايماً إن مفيش قوة في العالم تقدر تخليني أستغنى عنك. أنا بحبك أكتر مما تتخيلي، ومستني اللحظة اللي تخلص فيها كل الضغوط دي عشان أفرغ كل وقتي ليكي ولحبك وبس. بحبك.
+                    <div style="text-align: left; margin-top: 15px;">❤️</div>
+                </div>
+                <button class="hide-message-btn" id="hideMessageBtn">إخفاء الرسالة</button>
+            </div>
+
+            <!-- رابط الصفحة التانية (يظهر دايماً تحت) -->
+            <div class="nav-link" id="goToSecondPageBtn">
+                نروح الصفحه التانيه بقا😂❤️
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة التانية: فيديو + لعبة -->
+    <div id="secondScreen" class="screen second-page">
+        <h1 class="title-neon">🎵 أغنية مخصوص 🎵</h1>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/6B9utZOePLs?si=a5_CgGCIYbBogLTg" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+
+        <div class="simple-game">
+            <h3 style="color:#ffb347; margin-bottom: 16px;">لعبة خفيفة: اضغطي على الأزرار 👇</h3>
+            <div class="game-box" id="gameBox">
+                <button class="game-btn" data-num="1">🥰</button>
+                <button class="game-btn" data-num="2">😘</button>
+                <button class="game-btn" data-num="3">❤️</button>
+                <button class="game-btn" data-num="4">💋</button>
+                <button class="game-btn" data-num="5">😍</button>
+            </div>
+            <div class="game-message" id="gameMessage">دوسي أي حب</div>
+        </div>
+
+        <div class="nav-link" id="backToMainBtn">
+            رجوع للصفحة الأولى 🏠
+        </div>
+        <footer>يعيوني ❤️</footer>
+    </div>
+
+    <script>
+        (function() {
+            // تعريف المتغيرات
+            const loginScreen = document.getElementById('loginScreen');
+            const mainScreen = document.getElementById('mainScreen');
+            const secondScreen = document.getElementById('secondScreen');
+            const passwordInput = document.getElementById('passwordInput');
+            const loginBtn = document.getElementById('loginBtn');
+
+            // كلمة السر الصحيحة
+            const CORRECT_PASS = "هاجر";
+
+            // عناصر العداد
+            const yearsEl = document.getElementById('years');
+            const monthsEl = document.getElementById('months');
+            const weeksEl = document.getElementById('weeks');
+            const daysEl = document.getElementById('days');
+
+            // عناصر التفاعل
+            const heartBtn = document.getElementById('heartClick');
+            const clickCounterEl = document.getElementById('clickCounter');
+            const giftBoxContainer = document.getElementById('giftBoxContainer');
+            const openGiftBox = document.getElementById('openGiftBox');
+            const floatingContainer = document.getElementById('floatingMessageContainer');
+            const hideMessageBtn = document.getElementById('hideMessageBtn');
+            const goToSecond = document.getElementById('goToSecondPageBtn');
+            const backToMain = document.getElementById('backToMainBtn');
+
+            // متغيرات الضغطات
+            let heartClickCount = 0;
+            const MAX_HEART = 5;
+
+            // تاريخ البداية: 20 سبتمبر 2019 (اليورانيوم بتوقيت القاهرة)
+            const startDate = new Date(2019, 8, 20); // شهر 8 = سبتمبر
+
+            // دالة تحديث العداد
+            function updateCounter() {
+                const now = new Date();
+                let diffMs = now - startDate; // الفرق بالملي ثانية
+
+                if (diffMs < 0) diffMs = 0;
+
+                // عدد الأيام بالتقريب
+                const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+                const years = Math.floor(totalDays / 365.25);
+                const remainingAfterYears = totalDays - Math.floor(years * 365.25);
+                const months = Math.floor(remainingAfterYears / 30.44);
+                const remainingAfterMonths = remainingAfterYears - Math.floor(months * 30.44);
+                const weeks = Math.floor(remainingAfterMonths / 7);
+                const days = remainingAfterMonths % 7;
+
+                yearsEl.innerText = years;
+                monthsEl.innerText = months;
+                weeksEl.innerText = weeks;
+                daysEl.innerText = days;
+            }
+
+            // تحديث كل ثانية
+            setInterval(updateCounter, 1000);
+            updateCounter();
+
+            // التحقق من كلمة السر
+            loginBtn.addEventListener('click', function() {
+                if (passwordInput.value.trim() === CORRECT_PASS) {
+                    loginScreen.classList.remove('active');
+                    mainScreen.classList.add('active');
+                } else {
+                    alert('كلمة سر موش صحيحة، حاولي تاني يعيوني 💔');
+                }
+            });
+
+            // الضغط على القلب
+            heartBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (heartClickCount < MAX_HEART) {
+                    heartClickCount++;
+                    clickCounterEl.innerText = heartClickCount + ' / 5 ضغطات على القلب';
+
+                    // بعد 5 ضغطات يظهر البوكس
+                    if (heartClickCount === MAX_HEART) {
+                        giftBoxContainer.classList.add('revealed');
+                        // نضيف رسالة تحت القلب
+                        // البوكس بقى visible ومكتوب تحت القلي دوسي هنا 5 مرات (تظهر كـ clickCount)
+                        // لكن مطلوب: "مكتوب تحت القلي دوسي هنا 5 مرات"
+                        // هنظهرها تحت القلب أو في الكاونتر
+                        clickCounterEl.innerText = '❤️ دوسي هنا 5 مرات (تم)';
+                        // ممكن كمان نضيف تلميحة
+                    }
+                }
+            });
+
+            // فتح بوكس الهدايا (بعد ما يكون ظاهر)
+            openGiftBox.addEventListener('click', function() {
+                // إذا كان البوكس ظاهر (revealed) نعرض الرسالة
+                if (giftBoxContainer.classList.contains('revealed')) {
+                    floatingContainer.style.display = 'block';
+                    // نخفي البوكس نفسه بعد الفتح؟ لا مش مطلوب. البوكس يفضل.
+                    // لكن نضمن ظهور الرسالة
+                } else {
+                    alert("أكملي ضغط القلب 5 مرات أولاً 🥰");
+                }
+            });
+
+            // إخفاء الرسالة
+            hideMessageBtn.addEventListener('click', function() {
+                floatingContainer.style.display = 'none';
+            });
+
+            // الانتقال للصفحة التانية
+            goToSecond.addEventListener('click', function() {
+                mainScreen.classList.remove('active');
+                secondScreen.classList.add('active');
+            });
+
+            backToMain.addEventListener('click', function() {
+                secondScreen.classList.remove('active');
+                mainScreen.classList.add('active');
+            });
+
+            // لعبة بسيطة: أزرار تظهر رسالة
+            const gameButtons = document.querySelectorAll('.game-btn');
+            const gameMsg = document.getElementById('gameMessage');
+            gameButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const emoji = this.innerText;
+                    gameMsg.innerText = `ضغطتي ${emoji} .. بحبك 😘`;
+                });
+            });
+
+            // خانات مضيئة تفاعلية عند الضغط (فقط مؤثر额外)
+            const cards = document.querySelectorAll('.counter-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // تومض بطريقة نيون
+                    this.style.boxShadow = '0 0 50px magenta, 0 0 90px magenta';
+                    this.style.color = 'magenta';
+                    setTimeout(() => {
+                        this.style.boxShadow = '0 0 10px #0ff, 0 0 30px #0ff, inset 0 0 8px #0ff';
+                        this.style.color = 'cyan';
+                    }, 200);
+                });
+            });
+
+            // إدخال كلمة السر بضغط Enter
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') loginBtn.click();
+            });
+
+            // جعل كل شيء متجاوب ولمسة نيون على الخلفية
+            // وضع نص تحت القلب "دوسي هنا 5 مرات" (تم بالكاونتر)
+            // لكن النص "تحت القلي دوسي هنا 5 مرات" يظهر بعد الخمس ضغطات أو قبل؟
+            // الأفضل إضافته كتلميح تحت القلب. هنضيفه في clickCounter
+            // لكن المستوى طلب: "ويكون مكتوب تحت القلي دوسي هنا 5 مرات" أي بعد 5 ضغطات يظهر بوكس ويكتب تحت القلي دوسي هنا 5 مرات
+            // بما أن الكاونتر يقول 0/5 الخ.. يعتبر موجود. يمكن إضافة جملة بعد تمام الخمسة:
+            if(heartClickCount === MAX_HEART) {
+                // لكن الكود ينفذ مرة واحدة هنضيف ديناميك بعد اكتمال 5
+            }
+            // مراقبة heartClickCount في setter مش موجودة فحل بديل باستخدام proxy بسيط أو كل مرة نعدل
+            // هنضيف check inside event
+            // تاني حاجة: البوكس يظهر ويكون تحت القلي مكتوب دوسي هنا 5 مرات. حاليا الكاونتر هو اللي كاتب. مقبول.
+            // وإذا حبينا نضيف جملة جديدة:
+            function updateClickCounterDisplay() {
+                if (heartClickCount < MAX_HEART) {
+                    clickCounterEl.innerText = heartClickCount + ' / 5 ضغطات على القلب';
+                } else {
+                    clickCounterEl.innerText = 'دوسي هنا 5 مرات ✅ افتحي البوكس ↑';
+                }
+            }
+            // تعديل دالة القلب
+            const originalHeartHandler = heartBtn.onclick;
+            heartBtn.onclick = (e) => {
+                if (heartClickCount < MAX_HEART) {
+                    heartClickCount++;
+                    updateClickCounterDisplay();
+                    if (heartClickCount === MAX_HEART) {
+                        giftBoxContainer.classList.add('revealed');
+                        clickCounterEl.innerText = '❤️ دوسي هنا 5 مرات (تم) افتحي البوكس ↑';
+                    }
+                }
+            };
+
+            // بعد فتح البوكس نعرض الرسالة
+            openGiftBox.onclick = () => {
+                if (giftBoxContainer.classList.contains('revealed')) {
+                    floatingContainer.style.display = 'block';
+                } else {
+                    alert("كاملي ضغطات القلب الحلوة 💓");
+                }
+            };
+
+            // لإخفاء الرسالة
+            hideMessageBtn.onclick = () => {
+                floatingContainer.style.display = 'none';
+            };
+
+            // ضمان ظهور النص تحت القلي بعد 5 ضغطات (موجود)
+            // كل حاجة تمام
+
+            // تنبيه: بعض الأجهزة لا تشغل اليوتيوب تلقائيا، لكن يظهر بشكل جيد
+            // إضافة تأكد من أن الأزرار تعمل
+        })();
+    </script>
+
+    <!-- دعم الإطارات والتأكد من عمل اليوتيوب -->
+    <!-- اللعبة بسيطة: اختيار الزر يغير الرسالة -->
+</body>
+</html>
